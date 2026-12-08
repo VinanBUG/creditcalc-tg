@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>Кредитний калькулятор</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main>
+
+<!-- ================= КРЕДИТ ================= -->
+<section class="page" id="page-calc">
+  <div class="hero" id="hero">
+    <div class="hero-label" id="hero-label">Щомісячний платіж</div>
+    <div class="hero-value" id="hero-value">—</div>
+    <div class="hero-sub" id="hero-sub"></div>
+    <div class="hero-stats" id="hero-stats"></div>
+  </div>
+  <div class="warn" id="warnings" hidden></div>
+
+  <div class="card">
+    <h2>Що розрахувати</h2>
+    <div class="seg" data-key="goal">
+      <button data-v="PAYMENT">Платіж</button>
+      <button data-v="AMOUNT">Суму</button>
+      <button data-v="TERM">Термін</button>
+    </div>
+    <label class="field" data-if="notPayment">
+      <span>Бажаний щомісячний платіж</span>
+      <div class="input"><input data-key="desired" inputmode="decimal"><i class="cur"></i></div>
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>Параметри кредиту</h2>
+    <div data-if="notAmount">
+      <label class="switch-row">
+        <div><b>Від вартості майна</b><small>Вартість техніки, авто чи житла мінус аванс</small></div>
+        <input type="checkbox" data-key="priceMode">
+      </label>
+      <div data-if="priceMode">
+        <label class="field"><span>Вартість майна</span>
+          <div class="input"><input data-key="price" inputmode="decimal"><i class="cur"></i></div></label>
+        <label class="field"><span>Аванс (перший внесок)</span>
+          <div class="input"><input data-key="adv" inputmode="decimal"><i>%</i></div>
+          <small class="help" id="adv-help"></small></label>
+      </div>
+      <label class="field" data-if="amountField"><span>Сума кредиту</span>
+        <div class="input"><input data-key="amount" inputmode="decimal"><i class="cur"></i></div></label>
+    </div>
+
+    <label class="switch-row">
+      <div><b>Плаваюча ставка</b><small>UIRD 3M + маржа банку</small></div>
+      <input type="checkbox" data-key="floating">
+    </label>
+    <label class="field" data-if="floating"><span>Маржа банку</span>
+      <div class="input"><input data-key="margin" inputmode="decimal"><i>%</i></div>
+      <small class="help" id="uird-help"></small></label>
+    <label class="field" data-if="fixedRate"><span>Річна відсоткова ставка</span>
+      <div class="input"><input data-key="rate" inputmode="decimal"><i>%</i></div></label>
+
+    <div class="row2" data-if="notTerm">
+      <label class="field"><span>Термін</span>
+        <div class="input"><input data-key="term" inputmode="decimal"></div></label>
+      <div class="field"><span>&nbsp;</span>
+        <div class="seg small" data-key="termUnit">
+          <button data-v="YEARS">роки</button>
+          <button data-v="MONTHS">місяці</button>
+        </div></div>
+    </div>
+    <label class="field"><span>Дата видачі</span>
+      <div class="input"><input type="date" data-key="start"></div></label>
+  </div>
+
+  <div class="card">
+    <h2>Графік погашення</h2>
+    <div class="radios" data-key="type">
+      <button data-v="ANNUITY"><b>Ануїтетний</b><small>Однаковий платіж щомісяця</small></button>
+      <button data-v="DIFFERENTIATED"><b>Рівними частинами</b><small>Тіло рівними частинами, платіж зменшується</small></button>
+      <button data-v="SEASONAL" data-if="paymentGoal"><b>Адаптивний (сезонний)</b><small>Тіло гаситься лише у вибрані місяці</small></button>
+      <button data-v="FINAL_STEPS" data-if="paymentGoal"><b>Наприкінці 20/30/50%</b><small>Щомісяця лише відсотки, тіло в останні 3 місяці</small></button>
+    </div>
+    <div data-if="seasonal">
+      <div class="sub">Місяці погашення тіла</div>
+      <div class="months" id="months"></div>
+      <label class="switch-row">
+        <div><b>Відсотки разом із тілом</b><small>Накопичуються й сплачуються в місяці погашення</small></div>
+        <input type="checkbox" data-key="intWithP">
+      </label>
+    </div>
+  </div>
+
+  <details class="card" id="sect-special">
+    <summary><h2>Особливі умови</h2></summary>
+    <label class="field" data-if="notSpecial"><span>Відстрочка погашення тіла</span>
+      <div class="input"><input data-key="grace" inputmode="numeric"><i>міс.</i></div>
+      <small class="help">Перші місяці — лише відсотки</small></label>
+
+    <label class="switch-row">
+      <div><b>Ставка змінюється</b><small>Наприклад, єОселя: з 121-го місяця</small></div>
+      <input type="checkbox" data-key="rateChange">
+    </label>
+    <div class="row2" data-if="rateChange">
+      <label class="field"><span>З місяця №</span>
+        <div class="input"><input data-key="rateChangeMonth" inputmode="numeric"></div></label>
+      <label class="field"><span>Нова ставка</span>
+        <div class="input"><input data-key="newRate" inputmode="decimal"><i>%</i></div></label>
+    </div>
+
+    <label class="switch-row">
+      <div><b>Відсотки за фактичними днями</b><small>факт/365, як у графіках банків</small></div>
+      <input type="checkbox" data-key="dayCount">
+    </label>
+
+    <label class="switch-row">
+      <div><b>Програма «5-7-9%»</b><small>Різницю зі ставкою банку компенсує держава</small></div>
+      <input type="checkbox" data-key="p579">
+    </label>
+    <div data-if="p579">
+      <div class="chips" id="chips579">
+        <button data-v="5">5%</button><button data-v="7">7%</button><button data-v="9">9%</button>
+      </div>
+      <label class="field"><span>Ставка для клієнта</span>
+        <div class="input"><input data-key="clientRate" inputmode="decimal"><i>%</i></div></label>
+    </div>
+
+    <label class="field"><span>ПДВ у лізингу</span>
+      <div class="input"><input data-key="vat" inputmode="decimal"><i>%</i></div>
+      <small class="help">Виділяється з платежів, на суми не впливає. 0 — без ПДВ</small></label>
+  </details>
+
+  <details class="card" id="sect-fees">
+    <summary><h2>Комісії та страховка</h2></summary>
+    <label class="field"><span>Разова комісія за видачу</span>
+      <div class="input"><input data-key="fee1" inputmode="decimal"><i>%</i></div></label>
+    <label class="field"><span>Щомісячна комісія</span>
+      <div class="input"><input data-key="feeM" inputmode="decimal"><i>%</i></div>
+      <small class="help">Від початкової суми кредиту</small></label>
+    <label class="field"><span>Щомісячні витрати</span>
+      <div class="input"><input data-key="feeF" inputmode="decimal"><i class="cur"></i></div></label>
+    <div class="row2">
+      <label class="field"><span>Страховка на рік</span>
+        <div class="input"><input data-key="insY" inputmode="decimal"><i class="cur"></i></div></label>
+      <label class="field"><span>або тариф на рік</span>
+        <div class="input"><input data-key="insP" inputmode="decimal"><i>%</i></div></label>
+    </div>
+    <label class="field"><span>Інші разові витрати</span>
+      <div class="input"><input data-key="other" inputmode="decimal"><i class="cur"></i></div>
+      <small class="help">Нотаріус, оцінка, реєстрація</small></label>
+  </details>
+
+  <div class="card">
+    <h2>Підсумок</h2>
+    <div class="stats" id="summary"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btn-share">Поділитися розрахунком</button>
+    <button class="btn ghost" id="btn-reset">Скинути</button>
+  </div>
+  <p class="note">Розрахунок довідковий. Точні умови визначає кредитний договір.</p>
+</section>
+
+<!-- ================= ГРАФІК ================= -->
+<section class="page" id="page-schedule" hidden>
+  <div class="hero compact" id="sched-hero"></div>
+  <div class="seg" id="sched-mode">
+    <button data-v="months">По місяцях</button>
+    <button data-v="years">По роках</button>
+  </div>
+  <div class="table-wrap" id="sched-table"></div>
+  <p class="note" id="sched-note"></p>
+</section>
+
+<!-- ================= ПРОГРАМИ ================= -->
+<section class="page" id="page-products" hidden>
+  <p class="lead">Виберіть програму — калькулятор заповниться типовими умовами. Будь-який параметр потім можна змінити.</p>
+  <div id="products"></div>
+  <p class="note" id="products-note"></p>
+</section>
+
+<!-- ================= РЕФІНАНСУВАННЯ ================= -->
+<section class="page" id="page-refi" hidden>
+  <div class="hero" id="refi-hero"></div>
+  <div class="card">
+    <h2>Поточний кредит</h2>
+    <label class="field"><span>Залишок боргу</span>
+      <div class="input"><input data-refi="balance" inputmode="decimal"><i class="cur"></i></div></label>
+    <div class="row2">
+      <label class="field"><span>Ставка</span>
+        <div class="input"><input data-refi="rate" inputmode="decimal"><i>%</i></div></label>
+      <label class="field"><span>Лишилося</span>
+        <div class="input"><input data-refi="monthsLeft" inputmode="numeric"><i>міс.</i></div></label>
+    </div>
+    <label class="field"><span>Штраф за дострокове погашення</span>
+      <div class="input"><input data-refi="penaltyPct" inputmode="decimal"><i>%</i></div>
+      <small class="help">Від залишку. Зазвичай 0%</small></label>
+    <div class="seg" data-refi-type>
+      <button data-v="ANNUITY">Ануїтет</button>
+      <button data-v="DIFFERENTIATED">Рівними частинами</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Нова пропозиція</h2>
+    <div class="row2">
+      <label class="field"><span>Ставка</span>
+        <div class="input"><input data-refi="newRate" inputmode="decimal"><i>%</i></div></label>
+      <label class="field"><span>Термін</span>
+        <div class="input"><input data-refi="newTerm" inputmode="numeric"><i>міс.</i></div></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Разова комісія</span>
+        <div class="input"><input data-refi="newFeePct" inputmode="decimal"><i>%</i></div></label>
+      <label class="field"><span>Інші витрати</span>
+        <div class="input"><input data-refi="newOther" inputmode="decimal"><i class="cur"></i></div></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Порівняння</h2>
+    <div class="table-wrap plain" id="refi-table"></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-page="calc" class="active">
+    <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h5V7H6zm7 0v2h5V7h-5zm-6.5 6.5L8 15l-1.5 1.5L7.9 18 9.5 16.4 11 18l1.4-1.5L11 15l1.4-1.5L11 12l-1.5 1.6L7.9 12zM13 14v1.5h5V14h-5zm0 2.5V18h5v-1.5h-5z"/></svg>
+    Кредит</button>
+  <button data-page="schedule">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v3h14V6H5zm0 5v7h4v-7H5zm6 0v7h8v-7h-8z"/></svg>
+    Графік</button>
+  <button data-page="products">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a3 3 0 0 1-2 2.83V20H5v-8.17A3 3 0 0 1 3 9l1-5zm3 9v5h10v-5H7zm-2.1-7-.6 3a1 1 0 0 0 2 .2L6.6 6H4.9zm3.7 0-.4 3.2a1 1 0 0 0 2 0V6H8.6zM13 6v3.2a1 1 0 0 0 2 0L14.6 6H13zm3.6 0 .3 3.2a1 1 0 0 0 2-.2l-.6-3h-1.7z"/></svg>
+    Програми</button>
+  <button data-page="refi">
+    <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.75 6h-2.1A6 6 0 0 0 7.76 7.76L10 10H4V4l2.35 2.35A7.97 7.97 0 0 1 12 4zm-7.75 10h2.1a6 6 0 0 0 9.89 2.24L14 14h6v6l-2.35-2.35A8 8 0 0 1 4.25 14z"/></svg>
+    Рефінанс</button>
+</nav>
+</body>
+</html>
