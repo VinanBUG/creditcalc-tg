@@ -223,3 +223,132 @@ tfoot td { font-weight: 700; border-top: 2px solid var(--line); position: sticky
   background: rgba(30, 30, 40, .92); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px;
   z-index: 20; max-width: 90vw; text-align: center;
 }
+
+/* ---------- Верхня панель ---------- */
+.bar { display: flex; align-items: center; gap: 2px; margin: 2px 0 12px; }
+.bar h1 { flex: 1; font-size: 22px; margin: 0 0 0 4px; font-weight: 750; letter-spacing: -.3px; }
+.icon {
+  width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: var(--text);
+  display: grid; place-items: center; cursor: pointer; flex: none;
+}
+.icon svg { width: 22px; height: 22px; fill: currentColor; }
+.icon:active { background: var(--soft); }
+.icon.accent { background: var(--soft); color: var(--link); }
+.icon.danger { color: var(--red); }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.card-head h2 { margin: 0; }
+.btn.wide { width: 100%; margin-bottom: 12px; }
+.empty { color: var(--hint); font-size: 14px; margin: 4px 0; }
+
+/* ---------- Дострокові платежі ---------- */
+.early {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer;
+}
+.early:first-child { border-top: 0; }
+.early > div { flex: 1; min-width: 0; }
+.early b { display: block; }
+.early small { color: var(--hint); }
+.saving { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--green) 14%, transparent); font-size: 14px; }
+
+/* ---------- Діаграми ---------- */
+.donut { display: flex; align-items: center; gap: 14px; }
+.donut svg { flex: none; }
+.donut-big { font-size: 20px; font-weight: 750; fill: var(--text); }
+.donut-small { font-size: 11px; fill: var(--hint); }
+.legend { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.legend-row { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 8px; align-items: center; font-size: 13px; }
+.legend-row i { width: 10px; height: 10px; border-radius: 3px; }
+.legend-row span { color: var(--hint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend-row b { font-weight: 650; text-align: right; }
+.legend-row small { grid-column: 2 / 4; color: var(--hint); font-size: 11.5px; margin-top: -4px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { font-size: 10px; fill: var(--hint); }
+.chart-caption { display: flex; justify-content: space-between; gap: 8px; color: var(--hint); font-size: 12px; margin-top: 4px; flex-wrap: wrap; }
+.chart-caption i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+.chart-caption i.dash { width: 14px; height: 0; border-top: 2px dashed var(--hint); border-radius: 0; vertical-align: middle; }
+
+/* ---------- Картки графіка ---------- */
+.pay {
+  display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 16px;
+  padding: 12px 14px; margin-bottom: 8px;
+}
+.pay .num {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--bg); font-weight: 650; font-size: 14px;
+}
+.pay.event .num { background: var(--soft); color: var(--link); }
+.pay .mid { flex: 1; min-width: 0; }
+.pay .mid b { display: block; }
+.pay .mid small { color: var(--hint); font-size: 12.5px; }
+.pay .bar-split { display: flex; height: 5px; border-radius: 3px; overflow: hidden; margin-top: 6px; background: var(--bg); }
+.pay .bar-split i { display: block; height: 100%; }
+.pay .right { text-align: right; }
+.pay .right b { display: block; font-size: 15px; white-space: nowrap; }
+.pay .right small { color: var(--hint); font-size: 12px; white-space: nowrap; }
+.pay .ins { color: #0EA5E9; font-size: 12px; font-weight: 600; }
+.more { display: block; margin: 4px auto 12px; }
+
+/* ---------- Порівняння ---------- */
+.loan-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.loan-badge { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; }
+.loan-head h2 { margin: 0; flex: 1; }
+.link { border: 0; background: transparent; color: var(--link); font: inherit; font-weight: 600; cursor: pointer; padding: 6px; }
+.chips.scroll { overflow-x: auto; flex-wrap: nowrap; }
+.chips.scroll button { flex: none; padding: 9px 14px; }
+.cmp-bars { display: grid; gap: 8px; margin-top: 12px; }
+.cmp-bar { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+.cmp-bar .track { height: 8px; background: rgba(255, 255, 255, .2); border-radius: 4px; overflow: hidden; }
+.cmp-bar .track i { display: block; height: 100%; border-radius: 4px; background: #fff; }
+.cmp-bar.win .track i { background: #6EE7B7; }
+.plain th.loan-col { font-weight: 800; font-size: 15px; }
+
+/* ---------- Історія ---------- */
+.hist {
+  display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 16px;
+  padding: 12px 8px 12px 14px; margin-bottom: 8px; cursor: pointer;
+}
+.hist > div { flex: 1; min-width: 0; }
+.hist b { display: block; }
+.hist small { color: var(--hint); font-size: 12.5px; display: block; }
+.hist .pay-val { font-weight: 700; color: var(--link); }
+
+/* ---------- Нижній аркуш (діалоги) ---------- */
+.sheet { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+.sheet-body {
+  position: relative; background: var(--card); width: 100%; max-width: 640px; max-height: 88vh; overflow: auto;
+  border-radius: 22px 22px 0 0; padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  animation: up .18s ease-out;
+}
+@keyframes up { from { transform: translateY(30px); opacity: .6; } }
+.sheet-body h2 { font-size: 19px; margin-bottom: 14px; }
+.sheet-body .actions { display: flex; gap: 8px; margin-top: 8px; }
+.sheet-body .actions .btn { flex: 1; }
+.menu-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; color: var(--text);
+  font: inherit; font-size: 16px; padding: 13px 4px; cursor: pointer; text-align: left; border-top: 1px solid var(--line);
+}
+.menu-item:first-of-type { border-top: 0; }
+.menu-item span { font-size: 22px; width: 28px; text-align: center; }
+.menu-item small { display: block; color: var(--hint); font-size: 12.5px; }
+textarea {
+  width: 100%; min-height: 96px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg);
+  color: var(--text); font: inherit; padding: 10px 12px; resize: vertical; outline: 0;
+}
+textarea:focus { border-color: var(--accent); }
+.check { display: flex; gap: 10px; align-items: center; margin: 4px 0 12px; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.logo-row img { max-width: 120px; max-height: 48px; border-radius: 8px; background: #fff; padding: 4px; }
+.from { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+.sub-title { font-weight: 700; margin: 18px 0 8px; }
+.toast button { margin-left: 12px; background: transparent; border: 0; color: #A5B4FC; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* ---------- Сторінка збереження файлу ---------- */
+.export-box { text-align: center; padding: 48px 16px; }
+.export-box h1 { font-size: 22px; margin: 16px 0 6px; }
+.export-box .actions { max-width: 320px; margin: 18px auto 0; }
+body.export-mode .tabs { display: none; }
+.chips.scroll { scrollbar-width: none; }
+.chips.scroll::-webkit-scrollbar { display: none; }

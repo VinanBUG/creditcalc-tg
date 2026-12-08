@@ -15,6 +15,14 @@
 
 <!-- ================= КРЕДИТ ================= -->
 <section class="page" id="page-calc">
+  <header class="bar">
+    <h1>Калькулятор</h1>
+    <button class="icon" id="btn-reset" title="Скинути"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+    <button class="icon" id="btn-save" title="Зберегти в історію"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1zm1 2v12.6l5-2.9 5 2.9V5H7z"/></svg></button>
+    <button class="icon" id="btn-share" title="Поділитися"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg></button>
+    <button class="icon" data-settings title="Налаштування"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </header>
+
   <div class="hero" id="hero">
     <div class="hero-label" id="hero-label">Щомісячний платіж</div>
     <div class="hero-value" id="hero-value">—</div>
@@ -74,7 +82,8 @@
         </div></div>
     </div>
     <label class="field"><span>Дата видачі</span>
-      <div class="input"><input type="date" data-key="start"></div></label>
+      <div class="input"><input type="date" data-key="start"></div>
+      <small class="help">Перший платіж — через місяць</small></label>
   </div>
 
   <div class="card">
@@ -137,92 +146,159 @@
   <details class="card" id="sect-fees">
     <summary><h2>Комісії та страховка</h2></summary>
     <label class="field"><span>Разова комісія за видачу</span>
-      <div class="input"><input data-key="fee1" inputmode="decimal"><i>%</i></div></label>
+      <div class="input"><input data-key="fee1" inputmode="decimal"><i>%</i></div>
+      <small class="help">Від суми кредиту, сплачується одразу</small></label>
     <label class="field"><span>Щомісячна комісія</span>
       <div class="input"><input data-key="feeM" inputmode="decimal"><i>%</i></div>
       <small class="help">Від початкової суми кредиту</small></label>
     <label class="field"><span>Щомісячні витрати</span>
-      <div class="input"><input data-key="feeF" inputmode="decimal"><i class="cur"></i></div></label>
+      <div class="input"><input data-key="feeF" inputmode="decimal"><i class="cur"></i></div>
+      <small class="help">Обслуговування рахунку тощо</small></label>
     <div class="row2">
       <label class="field"><span>Страховка на рік</span>
         <div class="input"><input data-key="insY" inputmode="decimal"><i class="cur"></i></div></label>
       <label class="field"><span>або тариф на рік</span>
         <div class="input"><input data-key="insP" inputmode="decimal"><i>%</i></div></label>
     </div>
+    <small class="help" id="ins-help"></small>
     <label class="field"><span>Інші разові витрати</span>
       <div class="input"><input data-key="other" inputmode="decimal"><i class="cur"></i></div>
       <small class="help">Нотаріус, оцінка, реєстрація</small></label>
   </details>
 
   <div class="card">
-    <h2>Підсумок</h2>
-    <div class="stats" id="summary"></div>
+    <div class="card-head"><h2>Дострокове погашення</h2>
+      <button class="icon accent" id="btn-add-early" title="Додати"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>
+    <div id="early-list"></div>
   </div>
 
-  <div class="actions">
-    <button class="btn" id="btn-share">Поділитися розрахунком</button>
-    <button class="btn ghost" id="btn-reset">Скинути</button>
+  <div class="card" id="charts-card">
+    <h2>Графіки</h2>
+    <div class="seg" id="chart-mode">
+      <button data-v="donut">Структура</button>
+      <button data-v="balance">Залишок</button>
+      <button data-v="years">По роках</button>
+    </div>
+    <div id="chart"></div>
+  </div>
+
+  <div class="card">
+    <h2>Підсумок</h2>
+    <div class="stats" id="summary"></div>
   </div>
   <p class="note">Розрахунок довідковий. Точні умови визначає кредитний договір.</p>
 </section>
 
 <!-- ================= ГРАФІК ================= -->
 <section class="page" id="page-schedule" hidden>
+  <header class="bar">
+    <h1>Графік платежів</h1>
+    <button class="icon" id="btn-pdf" title="PDF"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM7 13v5h1.4v-1.6h.8a1.7 1.7 0 0 0 0-3.4H7zm1.4 1.1h.8a.6.6 0 0 1 0 1.2h-.8v-1.2zM11 13v5h1.6a2.5 2.5 0 0 0 0-5H11zm1.4 1.2h.2a1.3 1.3 0 0 1 0 2.6h-.2v-2.6zM15.5 13v5h1.4v-2h1.8v-1.1h-1.8v-.8H19V13h-3.5z"/></svg></button>
+    <button class="icon" id="btn-export-menu" title="Ще"><svg viewBox="0 0 24 24"><path d="M12 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></button>
+    <button class="icon" data-settings title="Налаштування"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </header>
   <div class="hero compact" id="sched-hero"></div>
   <div class="seg" id="sched-mode">
-    <button data-v="months">По місяцях</button>
+    <button data-v="cards">Картки</button>
+    <button data-v="months">Таблиця</button>
     <button data-v="years">По роках</button>
   </div>
-  <div class="table-wrap" id="sched-table"></div>
+  <div id="sched-body"></div>
   <p class="note" id="sched-note"></p>
 </section>
 
 <!-- ================= ПРОГРАМИ ================= -->
 <section class="page" id="page-products" hidden>
+  <header class="bar"><h1>Кредитні програми</h1>
+    <button class="icon" data-settings title="Налаштування"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </header>
   <p class="lead">Виберіть програму — калькулятор заповниться типовими умовами. Будь-який параметр потім можна змінити.</p>
   <div id="products"></div>
   <p class="note" id="products-note"></p>
 </section>
 
-<!-- ================= РЕФІНАНСУВАННЯ ================= -->
-<section class="page" id="page-refi" hidden>
-  <div class="hero" id="refi-hero"></div>
-  <div class="card">
-    <h2>Поточний кредит</h2>
-    <label class="field"><span>Залишок боргу</span>
-      <div class="input"><input data-refi="balance" inputmode="decimal"><i class="cur"></i></div></label>
-    <div class="row2">
-      <label class="field"><span>Ставка</span>
-        <div class="input"><input data-refi="rate" inputmode="decimal"><i>%</i></div></label>
-      <label class="field"><span>Лишилося</span>
-        <div class="input"><input data-refi="monthsLeft" inputmode="numeric"><i>міс.</i></div></label>
+<!-- ================= ПОРІВНЯННЯ ================= -->
+<section class="page" id="page-compare" hidden>
+  <header class="bar"><h1>Порівняння кредитів</h1>
+    <button class="icon" data-settings title="Налаштування"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </header>
+  <div class="seg" id="compare-mode">
+    <button data-v="compare">Порівняння</button>
+    <button data-v="refi">Рефінансування</button>
+  </div>
+
+  <div id="compare-view">
+    <div class="hero" id="cmp-hero"></div>
+    <div id="cmp-loans"></div>
+    <button class="btn ghost wide" id="btn-add-loan">+ Додати кредит</button>
+    <div class="card">
+      <h2 id="cmp-table-title">Порівняння показників</h2>
+      <div class="table-wrap plain" id="cmp-table"></div>
     </div>
-    <label class="field"><span>Штраф за дострокове погашення</span>
-      <div class="input"><input data-refi="penaltyPct" inputmode="decimal"><i>%</i></div>
-      <small class="help">Від залишку. Зазвичай 0%</small></label>
-    <div class="seg" data-refi-type>
-      <button data-v="ANNUITY">Ануїтет</button>
-      <button data-v="DIFFERENTIATED">Рівними частинами</button>
+    <p class="note">Дострокові погашення в порівнянні не враховуються.</p>
+  </div>
+
+  <div id="refi-view" hidden>
+    <div class="hero" id="refi-hero"></div>
+    <div class="card">
+      <h2>Поточний кредит</h2>
+      <label class="field"><span>Залишок боргу</span>
+        <div class="input"><input data-refi="balance" inputmode="decimal"><i class="cur"></i></div></label>
+      <div class="row2">
+        <label class="field"><span>Ставка</span>
+          <div class="input"><input data-refi="rate" inputmode="decimal"><i>%</i></div></label>
+        <label class="field"><span>Лишилося</span>
+          <div class="input"><input data-refi="monthsLeft" inputmode="numeric"><i>міс.</i></div></label>
+      </div>
+      <label class="field"><span>Штраф за дострокове погашення</span>
+        <div class="input"><input data-refi="penaltyPct" inputmode="decimal"><i>%</i></div>
+        <small class="help">Від залишку. Зазвичай 0%</small></label>
+      <div class="seg" data-refi-type>
+        <button data-v="ANNUITY">Ануїтет</button>
+        <button data-v="DIFFERENTIATED">Рівними частинами</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Нова пропозиція</h2>
+      <div class="row2">
+        <label class="field"><span>Ставка</span>
+          <div class="input"><input data-refi="newRate" inputmode="decimal"><i>%</i></div></label>
+        <label class="field"><span>Термін</span>
+          <div class="input"><input data-refi="newTerm" inputmode="numeric"><i>міс.</i></div></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Разова комісія</span>
+          <div class="input"><input data-refi="newFeePct" inputmode="decimal"><i>%</i></div></label>
+        <label class="field"><span>Інші витрати</span>
+          <div class="input"><input data-refi="newOther" inputmode="decimal"><i class="cur"></i></div></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Зараз і після рефінансування</h2>
+      <div class="table-wrap plain" id="refi-table"></div>
     </div>
   </div>
-  <div class="card">
-    <h2>Нова пропозиція</h2>
-    <div class="row2">
-      <label class="field"><span>Ставка</span>
-        <div class="input"><input data-refi="newRate" inputmode="decimal"><i>%</i></div></label>
-      <label class="field"><span>Термін</span>
-        <div class="input"><input data-refi="newTerm" inputmode="numeric"><i>міс.</i></div></label>
+</section>
+
+<!-- ================= ІСТОРІЯ ================= -->
+<section class="page" id="page-history" hidden>
+  <header class="bar"><h1>Історія</h1>
+    <button class="icon" data-settings title="Налаштування"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </header>
+  <div id="history"></div>
+  <p class="note" id="history-note"></p>
+</section>
+
+<!-- ================= ЗБЕРЕЖЕННЯ ФАЙЛУ (у браузері) ================= -->
+<section class="page" id="page-export" hidden>
+  <div class="export-box">
+    <img src="icon.svg" alt="" width="72" height="72">
+    <h1 id="export-title">Готуємо файл…</h1>
+    <p class="lead" id="export-text"></p>
+    <div class="actions">
+      <button class="btn" id="export-download" hidden>Завантажити</button>
+      <button class="btn ghost" id="export-share" hidden>Поділитися</button>
     </div>
-    <div class="row2">
-      <label class="field"><span>Разова комісія</span>
-        <div class="input"><input data-refi="newFeePct" inputmode="decimal"><i>%</i></div></label>
-      <label class="field"><span>Інші витрати</span>
-        <div class="input"><input data-refi="newOther" inputmode="decimal"><i class="cur"></i></div></label>
-    </div>
-  </div>
-  <div class="card">
-    <h2>Порівняння</h2>
-    <div class="table-wrap plain" id="refi-table"></div>
   </div>
 </section>
 
@@ -230,7 +306,7 @@
 
 <nav class="tabs" id="tabs">
   <button data-page="calc" class="active">
-    <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4v2h5V7H6zm7 0v2h5V7h-5zm-6.5 6.5L8 15l-1.5 1.5L7.9 18 9.5 16.4 11 18l1.4-1.5L11 15l1.4-1.5L11 12l-1.5 1.6L7.9 12zM13 14v1.5h5V14h-5zm0 2.5V18h5v-1.5h-5z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 3v2h5V6H6zm7 0v2h5V6h-5zM7.6 11.5 6.5 12.6 7.9 14l-1.4 1.4 1.1 1.1L9 15.1l1.4 1.4 1.1-1.1L10.1 14l1.4-1.4-1.1-1.1L9 12.9l-1.4-1.4zM13 12.5V14h5v-1.5h-5zm0 2.5v1.5h5V15h-5z"/></svg>
     Кредит</button>
   <button data-page="schedule">
     <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v3h14V6H5zm0 5v7h4v-7H5zm6 0v7h8v-7h-8z"/></svg>
@@ -238,9 +314,17 @@
   <button data-page="products">
     <svg viewBox="0 0 24 24"><path d="M4 4h16l1 5a3 3 0 0 1-2 2.83V20H5v-8.17A3 3 0 0 1 3 9l1-5zm3 9v5h10v-5H7zm-2.1-7-.6 3a1 1 0 0 0 2 .2L6.6 6H4.9zm3.7 0-.4 3.2a1 1 0 0 0 2 0V6H8.6zM13 6v3.2a1 1 0 0 0 2 0L14.6 6H13zm3.6 0 .3 3.2a1 1 0 0 0 2-.2l-.6-3h-1.7z"/></svg>
     Програми</button>
-  <button data-page="refi">
-    <svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 1 7.75 6h-2.1A6 6 0 0 0 7.76 7.76L10 10H4V4l2.35 2.35A7.97 7.97 0 0 1 12 4zm-7.75 10h2.1a6 6 0 0 0 9.89 2.24L14 14h6v6l-2.35-2.35A8 8 0 0 1 4.25 14z"/></svg>
-    Рефінанс</button>
+  <button data-page="compare">
+    <svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2zm0 2.3L17.6 7H6.4L12 4.3zM4 10h2v8H4v-8zm5 0h2v8H9v-8zm4 0h2v8h-2v-8zm5 0h2v8h-2v-8zM2 19h20v2H2v-2z"/></svg>
+    Порівняти</button>
+  <button data-page="history">
+    <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H12z"/></svg>
+    Історія</button>
 </nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
 </body>
 </html>
