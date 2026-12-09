@@ -91,9 +91,6 @@ export function evaluate(f) {
   const rate = payRate(f);
   if (rate == null) return err('Вкажіть ставку для клієнта за програмою');
   if (rate < 0 || (rate > bank && f.p579)) return err('Ставка за програмою має бути не більшою за ставку банку');
-  const vat = parseOrZero(f.vat);
-  if (vat == null) return err('Невірний ПДВ');
-  if (vat < 0 || vat > 50) return err('ПДВ має бути від 0 до 50%');
 
   let months = null;
   if (f.goal !== CalcGoal.TERM) {
@@ -182,7 +179,7 @@ export function evaluate(f) {
       rateChangeMonth: changeMonth,
       newAnnualRate: rate2,
       dayCount: f.dayCount,
-      vatPercent: vat,
+      vatPercent: 0, // ПДВ не рахуємо
       marketRate: f.p579 ? bank : null,
     }),
   };

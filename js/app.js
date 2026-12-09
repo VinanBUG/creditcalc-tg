@@ -331,7 +331,6 @@ function summaryRows(r) {
   if (r.totalInsurance > 0) rows.push(['Страховка', F.money(r.totalInsurance, c)]);
   if (r.totalExtra > 0) rows.push(['Дострокові погашення', F.money(r.totalExtra, c)]);
   if (r.compensation > 0) rows.push(['Компенсація держави', F.money(r.compensation, c), 'accent']);
-  if (r.totalVat > 0) rows.push(['у т.ч. ПДВ', F.money(r.totalVat, c)]);
   rows.push(['Переплата', `${F.money(r.overpayment, c)} (${F.percent(r.overpaymentPercent)})`]);
   rows.push(['Разом до сплати', F.money(r.totalPaid, c)]);
   rows.push(['Реальна річна ставка', r.effectiveRate == null ? '—' : F.percent(r.effectiveRate)]);
@@ -494,7 +493,6 @@ function renderSchedule() {
       r.totalMonthlyFees > 0 && ['Комісія', (x) => n(x.fee), r.totalMonthlyFees],
       r.totalInsurance > 0 && ['Страховка', (x) => (x.insurance > 0 ? n(x.insurance) : '—'), r.totalInsurance],
       r.totalExtra > 0 && ['Дострокове', (x) => (x.extra > 0 ? n(x.extra) : '—'), r.totalExtra],
-      r.totalVat > 0 && ['у т.ч. ПДВ', (x) => n(x.vat), r.totalVat],
       ['Залишок', (x) => n(x.balance)],
     ].filter(Boolean);
     const special = isSpecial(i.type);

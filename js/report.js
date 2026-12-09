@@ -36,7 +36,6 @@ export function params(r, cur) {
   if (r.oneTimeFee > 0) out.push(['Разова комісія', `${F.percent(i.oneTimeFeePercent)} — ${F.money(r.oneTimeFee, cur)}`]);
   if (r.otherOneTime > 0) out.push(['Інші разові витрати', F.money(r.otherOneTime, cur)]);
   if (annualInsurance(i) > 0) out.push(['Страховка на рік', F.money(annualInsurance(i), cur)]);
-  if (i.vatPercent > 0) out.push(['ПДВ у вартості', F.percent(i.vatPercent)]);
   return out;
 }
 
@@ -52,7 +51,6 @@ export function totals(r, cur) {
   out.push(['Разом до сплати', F.money(r.totalPaid, cur)]);
   if (r.effectiveRate != null) out.push(['Реальна річна ставка', F.percent(r.effectiveRate)]);
   if (r.compensation > 0) out.push(['Компенсація держави', F.money(r.compensation, cur)]);
-  if (r.totalVat > 0) out.push(['ПДВ (податковий кредит)', F.money(r.totalVat, cur)]);
   return out;
 }
 
@@ -69,7 +67,6 @@ export function columns(r) {
   if (r.totalMonthlyFees > 0) cols.push({ title: 'Комісія', weight: 1, value: (x) => x.fee, total: r.totalMonthlyFees });
   if (r.totalInsurance > 0) cols.push({ title: 'Страховка', weight: 1.05, value: (x) => (x.insurance > 0 ? x.insurance : null), total: r.totalInsurance });
   if (r.totalExtra > 0) cols.push({ title: 'Дострокове', weight: 1.15, value: (x) => (x.extra > 0 ? x.extra : null), total: r.totalExtra });
-  if (r.totalVat > 0) cols.push({ title: 'у т.ч. ПДВ', weight: 1.05, value: (x) => (x.vat > 0 ? x.vat : null), total: r.totalVat });
   cols.push({ title: 'Залишок', weight: 1.3, value: (x) => x.balance });
   for (const c of cols) if (!c.label) c.label = () => '';
   return cols;
@@ -85,10 +82,10 @@ const csvNum = (v) => v.toFixed(2).replace('.', ',');
 
 /** CSV для Excel/Google Таблиць: роздільник «;», десяткова кома, UTF-8 з BOM. */
 export function csv(r) {
-  const lines = ['№;Дата;Платіж;Тіло;Відсотки;Комісія;Страховка;Дострокове;Залишок;ПДВ;Днів'];
+  const lines = ['№;Дата;Платіж;Тіло;Відсотки;Комісія;Страховка;Дострокове;Залишок;Днів'];
   for (const x of r.rows) {
     lines.push([x.index, F.date(x.date), csvNum(rowRegular(x)), csvNum(x.principal), csvNum(x.interest), csvNum(x.fee),
-      csvNum(x.insurance), csvNum(x.extra), csvNum(x.balance), csvNum(x.vat), x.days].join(';'));
+      csvNum(x.insurance), csvNum(x.extra), csvNum(x.balance), x.days].join(';'));
   }
   lines.push(['Разом', '', csvNum(sum(r.rows, rowRegular)), csvNum(sum(r.rows, (x) => x.principal)), csvNum(r.totalInterest),
     csvNum(r.totalMonthlyFees), csvNum(r.totalInsurance), csvNum(r.totalExtra), ''].join(';'));
